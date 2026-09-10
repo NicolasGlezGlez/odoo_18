@@ -75,6 +75,8 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+    ports:
+      - "127.0.0.1:${PORT_PREFIX:-18}432:5432"
 
   pgweb:
     image: docker.io/sosedoff/pgweb
@@ -146,7 +148,7 @@ services:
       ALLOWED_HOSTS: *proxy_allowed_hosts
 networks:
   default:
-    internal: ${DOODBA_NETWORK_INTERNAL-true}
+    internal: false
   public:
   whitelist:
 
